@@ -471,11 +471,11 @@
       <div class="prose">
         <p>El botón <strong>Estimar eventos recientes</strong> mira siempre <strong>hasta el último dato disponible</strong>, sin importar el período elegido en el paso 1. Los datos llegan con pocas horas de atraso, y el panel dice hasta cuándo hay datos. A diferencia de las alertas (paso 4), acá <strong>no se calculan anomalías contra un histórico</strong>: se comparan valores contra umbrales que podés editar.</p>
         <ul>
-          <li><strong>Lluvia</strong> (IMERG, satélite, cada 30 minutos). Muestra los mm de las últimas 24 horas y de los últimos 7 días — la media del área y el máximo dentro del área, porque un promedio diluye una tormenta localizada — y por ventanas de 24 horas. Se compara con el total de lluvia de un <strong>mes normal</strong>. En 7 días lo esperable es cerca del 21-23 % del mes; un 25 % es normal, y lo que revela lluvia concentrada es que <strong>un solo día</strong> sume una parte grande del mes. Los umbrales de lluvia de 24 horas (30, 60 y 100 mm en el punto más lluvioso del área) son orientativos, no oficiales.</li>
-          <li><strong>Calor</strong> (CFSv2, modelo). Un día cuenta cuando la temperatura máxima supera el umbral (35 °C por defecto) en la mayor parte del área; varios días seguidos (3 por defecto) son compatibles con una ola de calor.</li>
-          <li><strong>Frío y helada</strong> (CFSv2). Temperatura mínima por debajo de 3 °C (riesgo de helada) o de 0 °C (helada probable). Con 3 °C en el abrigo meteorológico, la helada a nivel del suelo es probable en sitios expuestos.</li>
+          <li><strong>Lluvia</strong> (IMERG, satélite, cada 30 minutos). Muestra los mm de las últimas 24 horas y de los últimos 7 días — la media del área y el máximo dentro del área, porque un promedio diluye una tormenta localizada — y por ventanas de 24 horas. Se compara con el total de lluvia de un <strong>mes normal</strong>. En 7 días lo esperable es cerca del 21-23 % del mes; un 25 % es normal, y lo que revela lluvia concentrada es que <strong>un solo día</strong> sume una parte grande del mes. Además, la lluvia de 24 horas se compara con los <strong>rangos aproximados de las alertas del SMN</strong>: desde unos 15 mm (como una alerta amarilla), desde unos 50 mm (naranja) y desde unos 100 mm (roja), medidos en el punto más lluvioso del área. Son referencias tomadas de alertas publicadas —el SMN no fija un umbral único en mm por color y sus alertas son pronósticos para una zona—, no umbrales oficiales.</li>
+          <li><strong>Ola de calor</strong> (CFSv2, modelo). Se considera cuando la <strong>temperatura máxima supera 35 °C</strong> y la <strong>mínima no baja de 27 °C</strong>, durante <strong>3 días seguidos</strong>, en la mayor parte del área. La noche cálida es lo que distingue una ola de calor de un simple día caluroso. Si la máxima supera el umbral pero las mínimas son más bajas, la app lo informa aparte como <strong>calor intenso</strong>.</li>
+          <li><strong>Ola de frío y helada</strong> (CFSv2). Una <strong>ola de frío</strong> es de 3 días seguidos con temperatura mínima por debajo de <strong>3 °C</strong> (riesgo de helada); con mínimas de <strong>0 °C</strong> o menos se habla de helada probable. Con 3 °C en el abrigo meteorológico, la helada a nivel del suelo es probable en sitios expuestos.</li>
         </ul>
-        <p>Los tres umbrales (calor, frío y días seguidos) se editan en pantalla. Cada día de la tabla de temperatura marca si la <strong>mayor parte del área</strong> (🔥 calor, ❄️ frío, 🧊 helada) o <strong>solo una parte</strong> (🟠, 🔹) cumple el umbral.</p>
+        <p>Los umbrales (máxima y mínima de la ola de calor, mínima de la ola de frío y días seguidos) se editan en pantalla. Cada día de la tabla de temperatura marca si la <strong>mayor parte del área</strong> cumple la ola de calor (🔥), el frío (❄️) o la helada (🧊), o si <strong>solo una parte</strong> o solo la máxima lo hace (🟠, 🔹).</p>
       </div>
       <div class="callout">
         <strong>Límites que conviene tener presentes</strong>
@@ -536,6 +536,12 @@
       <h2>Hidro-Clima — ERA5-Land</h2>
       <p class="dek">Catorce variables medidas directamente por el reanálisis climático, más cinco derivadas calculadas a partir de ellas. Todas a resolución diaria, ~11 km de celda.</p>
 
+      <div class="callout">
+        <strong>Dos capas por variable: el valor y el percentil</strong>
+        <p>Además del mapa del valor, cada variable ofrece una capa <strong>📉 Percentil</strong> que <strong>viene destildada</strong>: tildala para verla (recién ahí se calcula, y puede tardar unos segundos). Cada píxel se ubica entre los <strong>25 años 2001–2025</strong> para los mismos días del año, el mismo histórico que usan las tarjetas de alerta, así que mapa y resumen son coherentes: muestra <em>dónde</em> del área el período está por debajo o por encima de lo habitual.</p>
+        <p><strong>Colores:</strong> en las variables de agua (lluvia, humedad de suelo, agua infiltrada, balance) el <strong>rojo</strong> es bajo para la época y el <strong>azul</strong> es alto. En temperatura, evapotranspiración potencial y escurrimiento es al revés: <strong>azul</strong> es bajo y <strong>rojo</strong> es alto, porque ahí lo que preocupa es el exceso. <strong>Zonas áridas:</strong> en las variables que dependen de la lluvia, los píxeles con menos de 0,7 mm/día se pintan en <strong>gris</strong>, porque con tan poca lluvia el percentil exagera diferencias mínimas (4 mm en un mes pueden ser un "récord" sin ser abundancia).</p>
+      </div>
+
       <h3 style="font-size:19px;margin-bottom:12px;">Temperatura</h3>
       <div class="var-grid">
         <div class="var-card">
@@ -573,7 +579,7 @@
         <div class="var-card">
           <h3>Precipitación <span class="unit">mm/día</span></h3>
           <dl class="field">
-            <dt>Mide</dt><dd>Lluvia total (incluye nieve derretida), como promedio diario del período.</dd>
+            <dt>Mide</dt><dd>Lluvia total (incluye lluvia y nieve caída, en agua equivalente, sin separarlas), como promedio diario del período.</dd>
             <dt>Sirve para</dt><dd>El insumo base de casi todo lo demás: balance hídrico, riesgo de inundación, disponibilidad de agua.</dd>
             <dt>Cómo leerla</dt><dd>Es un promedio diario, no la lluvia acumulada del período — un valor de 5 mm/día en una ventana de 10 días equivale a ~50 mm acumulados. Para saber cuánto llovió en total, multiplicá por la cantidad de días.</dd>
           </dl>
@@ -695,6 +701,14 @@
 
         <p>Es un promedio del período: describe un régimen, no permite identificar heladas ni olas de calor puntuales, que son extremos de un solo día.</p>
 
+        <p><strong>"Déficit" y "superávit" dependen del nivel real del agua.</strong> El percentil compara contra la historia del propio lugar, así que un suelo "por debajo de lo normal" puede seguir bien húmedo (por ejemplo, en una zona de clima húmedo). Por eso la app escribe <em>déficit</em> solo cuando el suelo está <strong>seco</strong> en valores absolutos <em>y</em> por debajo de lo normal. Si el suelo está húmedo y por debajo de lo normal, escribe <strong>"por debajo de lo normal"</strong>, sin hablar de déficit ni de sequía. Lo mismo vale al revés: <em>superávit</em> solo con suelo muy húmedo y por encima de lo normal. La lluvia sí puede llamarse "déficit" o "superávit" respecto de lo normal, salvo cuando es casi nula en términos absolutos (menos de unos 20 mm por mes): ahí se escribe "por encima" o "por debajo de lo normal".</p>
+
+        <p><strong>Un percentil alto no siempre es exceso de agua.</strong> En una zona árida, donde llueven 3 mm por mes en promedio, 4 mm ya es una anomalía altísima y se disparan todos los indicadores de agua, aunque el suelo siga lejos de estar saturado. Para hablar de <em>anegamiento</em> la lectura integrada exige que alguna capa del suelo llegue al nivel de "muy húmedo" (0,30 m³/m³ o más). Si no llega, el texto dice "variables hídricas por encima de lo normal", aclara que no se trata de un exceso de agua y, si la lluvia es muy baja, muestra la cifra real.</p>
+
+        <p><strong>Posible nieve.</strong> La precipitación de ERA5-Land incluye la nieve caída (en agua equivalente) y la app no la separa de la lluvia. Cuando la temperatura media del período es de 2 °C o menos, la lectura integrada agrega un aviso: parte de la precipitación puede haber caído como nieve. Mientras la nieve se acumula no infiltra ni escurre, así que el agua infiltrada, el escurrimiento y el balance pueden leerse más bajos de lo que corresponde; al derretirse, ese agua se suma. Es una heurística por temperatura media, no una medición de nieve, y por eso el texto dice "puede". En "Eventos recientes" aparece un aviso parecido si las máximas de toda la semana no superan los 2 °C.</p>
+
+        <p><strong>Colores de los avisos.</strong> En los avisos resumidos y en los avisos de nivel absoluto, lo <strong>severo va en rojo</strong> (por ejemplo "Temp. muy alta (ola de calor)", "Precipitación extrema" o una lluvia de 24 horas muy intensa) y lo moderado en naranja o amarillo.</p>
+
         <p><strong>Qué parte de la lluvia no se absorbe.</strong> Es la fracción de escurrimiento: el escurrimiento dividido por la lluvia, sobre todo el período. Separa dos cosas que el escurrimiento solo confunde: "escurre mucho porque llovió mucho" y "escurre mucho porque el suelo no está absorbiendo". Lo que se informa es lo que el modelo estima —que el suelo absorbe menos o más de lo habitual—, no su estado físico: el modelo no mide si el suelo está compactado. Si en el período casi no llovió, el cociente no significa nada y la app lo indica ("sin lluvia suficiente para evaluarla"). Combinada con la reserva, cambia la lectura: con la reserva alta apunta a saturación, el suelo está lleno y lo que cae no entra; con la reserva baja y lluvia concentrada apunta a que el agua llega más rápido de lo que el suelo la absorbe.</p>
 
         <p><strong>Agua que no se absorbe y que la atmósfera no retira.</strong> Cuando una parte mayor de lo habitual de la lluvia no se absorbe, se mira además el signo del balance (lluvia menos demanda atmosférica). Si es positivo, no hay demanda atmosférica que retire ese exceso; en invierno, con la demanda baja, un balance positivo es lo normal, y es una de las razones por las que el agua puede permanecer meses. Si es negativo, la atmósfera tiene capacidad de retirarla. Es un <strong>indicio y no una observación</strong>: el modelo trata el escurrimiento como agua que sale, y en terreno llano esa agua en realidad queda en superficie sin que el modelo pueda verlo. Confirmar un encharcamiento requiere observar agua libre desde el satélite, y la pendiente del terreno decide cuánto persiste.</p>
@@ -752,11 +766,11 @@
           </dl>
         </div>
         <div class="var-card">
-          <h3>IAS — Agua superficial <span class="unit">adimensional · -27 a 0</span></h3>
+          <h3>IAS — Agua superficial <span class="unit">adimensional · -25 a 0</span></h3>
           <dl class="field">
             <dt>Mide</dt><dd>Agua libre en superficie: la misma fórmula que el IAS de la sección 6, pero con las bandas equivalentes de MODIS.</dd>
             <dt>Sirve para</dt><dd>Ver anegamiento sobre áreas grandes, donde calcular Sentinel-2 sería demasiado costoso.</dd>
-            <dt>Cómo leerlo</dt><dd>Misma escala que en alta resolución, con dos salvedades: a 500 m solo se distinguen cuerpos de agua extensos, y los coeficientes de la fórmula fueron calibrados para Sentinel-2 — acá se reutilizan por similitud espectral entre bandas, sin una recalibración propia para MODIS. Tomalo como orientación, no como una medición equivalente.</dd>
+            <dt>Cómo leerlo</dt><dd>Misma escala (celestes a azul oscuro, con lo menor a -25 enmascarado) que en alta resolución, con dos salvedades: a 500 m solo se distinguen cuerpos de agua extensos, y los coeficientes de la fórmula fueron calibrados para Sentinel-2 — acá se reutilizan por similitud espectral entre bandas, sin una recalibración propia para MODIS. Tomalo como orientación, no como una medición equivalente.</dd>
           </dl>
         </div>
       </div>
@@ -803,11 +817,11 @@
           </dl>
         </div>
         <div class="var-card">
-          <h3>IAS — Agua superficial <span class="unit">adimensional · -27 a 0</span></h3>
+          <h3>IAS — Agua superficial <span class="unit">adimensional · -25 a 0</span></h3>
           <dl class="field">
             <dt>Mide</dt><dd>Presencia de agua libre en superficie (no en el suelo ni en la planta — agua visible: charcos, anegamiento, cursos de agua chicos).</dd>
             <dt>Sirve para</dt><dd>Mapear anegamiento a nivel de parcela, donde el detalle de Sentinel-2 permite distinguir un lote inundado del de al lado.</dd>
-            <dt>Cómo leerlo</dt><dd>Superficie seca (&lt;-27) · humedad baja (-27 a -17) · humedad moderada (-17 a -5) · alta probabilidad de agua (≥-5). Solo se calcula donde el NDVI es bajo — en vegetación densa, el índice no aplica.</dd>
+            <dt>Cómo leerlo</dt><dd>Humedad baja (-25 a -17) · humedad moderada (-17 a -5) · alta probabilidad de agua (≥-5), en una escala de celestes a azul oscuro: cuanto más oscuro, más probable es que haya agua. Los valores por debajo de -25 (superficie sin agua) se <strong>enmascaran</strong>: no se dibujan. Solo se calcula donde el NDVI es bajo — en vegetación densa, el índice no aplica.</dd>
           </dl>
         </div>
       </div>
